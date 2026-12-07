@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>5</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>530</x>
+      <y>15</y>
+      <w>105</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>OrderUI
+--
+
+--
++ createQuote : void
++ addCustomer(phone) : void
++ addItem(id) : void
++ confirm() : Quote</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>525</x>
+      <y>120</y>
+      <w>115</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>QuoteController
+--
+- quote : Quote
+--
++ createQuote : void
++ addCustomer(customer) : void
++ findCustomer(phone) : Customer
++ addItem(item) : void
++ findItem(id) : Item
++ confirm() : Quote</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>725</x>
+      <y>120</y>
+      <w>115</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>CustomerController
+--
+
+--
++ findCustomer(phone) : Customer</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>575</x>
+      <y>70</y>
+      <w>15</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>705</x>
+      <y>215</y>
+      <w>145</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;singleton&gt;&gt;
+CustomerContainer
+--
+_- instance : CustomerContainer_
+- customers : Hashmap&lt;Phone, Customer&gt;
+--
+_+ getInstance : CustomerContainer_
++ findCustomer(phone) : Customer</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>750</x>
+      <y>345</y>
+      <w>80</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+Customer
+--
+- name : String
+- phone : int
+- email : String</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>795</x>
+      <y>430</y>
+      <w>80</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>Private
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>705</x>
+      <y>430</y>
+      <w>80</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>Corporate
+--
+- cvr : int
+- adress : String</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>810</x>
+      <y>390</y>
+      <w>25</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;30.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>755</x>
+      <y>390</y>
+      <w>25</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>30.0;10.0;10.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>345</x>
+      <y>120</y>
+      <w>75</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>ItemController
+--
+
+--
++ findItem(id) : Item</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>340</x>
+      <y>305</y>
+      <w>75</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+Item
+--
+- id : int
+- name : String
+- description : String
+- category : String
+- sPrice : double
+--
+- getPrice() : double</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>305</x>
+      <y>205</y>
+      <w>145</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;singleton&gt;&gt;
+ItemContainer
+--
+_- instance : ItemContainer_
+- items : Hashmap&lt;id, Item&gt;
+--
+_+ getInstance : ItemContainer_
++ findItem(sku) : Item</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>395</x>
+      <y>435</y>
+      <w>75</w>
+      <h>105</h>
+    </coordinates>
+    <panel_attributes>SimpleItem
+--
+- manufacturer : String
+- model : String
+- cPrice : double
+- rrp : double
+- trAll : double
+- supplier : String
+- sku : int
+- stockQuantity : int
+- location : Location
+- aisle : int
+- shelf : int</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>270</x>
+      <y>435</y>
+      <w>110</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>ComplexItem
+--
+- lineItems : ArrayList&lt;LineItem&gt;
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>190</x>
+      <y>340</y>
+      <w>85</w>
+      <h>35</h>
+    </coordinates>
+    <panel_attributes>LineItem
+--
+- item : Item
+- quantity : int</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>385</x>
+      <y>375</y>
+      <w>50</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;80.0;120.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>320</x>
+      <y>375</y>
+      <w>55</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>90.0;10.0;10.0;120.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>510</x>
+      <y>240</y>
+      <w>145</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;singleton&gt;&gt;
+QuoteContainer
+--
+_- nextQuoteNr : int_
+_- instance : QuoteContainer_
+- quotes : Hashmap&lt;quoteNr, Quote&gt;
+--
+_+ getInstance : Container_</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>490</x>
+      <y>490</y>
+      <w>85</w>
+      <h>45</h>
+    </coordinates>
+    <panel_attributes>OrderLineItem
+--
+- items : Item
+- quantity
+--
+&lt;&lt;create&gt;&gt; (item, quantity)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>550</x>
+      <y>370</y>
+      <w>140</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>Quote
+--
+- quoteNr : int
+- OrderLines : ArrayList&lt;OrderLineItem&gt;
+- itemTotal : double
+- discount : double
+- date : LocalDate
+- expirationDate : LocalDate
+--
+addCustomer(customer : Customer) : void
+addItem(item : OrderLineItem) : void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>280</x>
+      <y>495</y>
+      <w>40</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+Location
+--
+TIMBER
+DIY
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>570</x>
+      <y>450</y>
+      <w>45</w>
+      <h>75</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= items</panel_attributes>
+    <additional_attributes>10.0;130.0;70.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>375</x>
+      <y>260</y>
+      <w>35</w>
+      <h>55</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= items</panel_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>610</x>
+      <y>295</y>
+      <w>35</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= quotes</panel_attributes>
+    <additional_attributes>10.0;150.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>525</x>
+      <y>295</y>
+      <w>15</w>
+      <h>205</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;390.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>315</x>
+      <y>510</y>
+      <w>90</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= location</panel_attributes>
+    <additional_attributes>10.0;20.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>270</x>
+      <y>340</y>
+      <w>80</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= item</panel_attributes>
+    <additional_attributes>140.0;20.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>215</x>
+      <y>370</y>
+      <w>65</w>
+      <h>95</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= LneItems</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;170.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>375</x>
+      <y>155</y>
+      <w>15</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>580</x>
+      <y>190</y>
+      <w>15</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>155</y>
+      <w>15</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;120.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>635</x>
+      <y>145</y>
+      <w>100</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>180.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>415</x>
+      <y>145</y>
+      <w>120</w>
+      <h>15</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;220.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>785</x>
+      <y>270</y>
+      <w>50</w>
+      <h>85</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= customers</panel_attributes>
+    <additional_attributes>10.0;150.0;10.0;10.0</additional_attributes>
+  </element>
+</diagram>
