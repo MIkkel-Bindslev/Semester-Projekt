@@ -1,0 +1,15 @@
+package model;
+
+import java.util.ArrayList;
+
+public class ComplexItem extends Item {
+	private ArrayList<LineItem> lineItems;
+
+	public ComplexItem(int id, String name, String description, String category, double sPrice) {
+		super(id, name, description, category, sPrice);
+		lineItems = new ArrayList<>();
+	}
+	
+	
+	
+}
