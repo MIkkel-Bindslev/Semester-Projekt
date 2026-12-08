@@ -6,7 +6,7 @@ public class ItemContainer {
 	private static ItemContainer instance;
 	private HashMap<Integer, Item> items;
 	
-	public static ItemContainer getIntance() {
+	public static ItemContainer getInstance() {
 		if (instance == null) {
 			instance = new ItemContainer();
 		}
