@@ -13,7 +13,7 @@ public class ItemContainer {
 		return instance;
 	}
 	
-	public ItemContainer() {
+	private ItemContainer() {
 		items = new HashMap<>();
 	}
 	

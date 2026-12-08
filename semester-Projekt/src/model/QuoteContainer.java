@@ -7,7 +7,7 @@ public class QuoteContainer {
 	private static QuoteContainer instance;
 	private HashMap<Integer, Quote> quotes;
 	
-	public static QuoteContainer getIntance() {
+	public static QuoteContainer getInstance() {
 		if (instance == null) {
 			instance = new QuoteContainer();
 		}
@@ -31,4 +31,4 @@ public class QuoteContainer {
 		
 	}
 	
-}
+

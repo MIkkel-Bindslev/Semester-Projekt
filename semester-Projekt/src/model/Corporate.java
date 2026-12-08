@@ -1,11 +1,11 @@
 package model;
 
-public class Corparate extends Customer {
+public class Corporate extends Customer {
 	private int cvr;
 	private String adress;
 	
 	
-	public Corparate(String name, int phone, String email, int cvr, String adress) {
+	public Corporate(String name, int phone, String email, int cvr, String adress) {
 		super(name, phone, email);
 		this.cvr = cvr;
 		this.adress = adress;
