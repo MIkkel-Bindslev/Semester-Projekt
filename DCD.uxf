@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <diagram program="umlet" version="15.1">
-  <zoom_level>6</zoom_level>
+  <zoom_level>9</zoom_level>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>438</x>
+      <x>612</x>
       <y>0</y>
-      <w>126</w>
-      <h>78</h>
+      <w>189</w>
+      <h>117</h>
     </coordinates>
     <panel_attributes>OrderUI
 --
@@ -22,10 +22,10 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>432</x>
-      <y>246</y>
-      <w>138</w>
-      <h>54</h>
+      <x>603</x>
+      <y>369</y>
+      <w>207</w>
+      <h>81</h>
     </coordinates>
     <panel_attributes>QuoteController
 --
@@ -36,10 +36,10 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>672</x>
-      <y>246</y>
-      <w>138</w>
-      <h>48</h>
+      <x>963</x>
+      <y>369</y>
+      <w>207</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>CustomerController
 --
@@ -51,10 +51,10 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>492</x>
-      <y>72</y>
-      <w>18</w>
-      <h>48</h>
+      <x>693</x>
+      <y>108</y>
+      <w>27</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
@@ -62,10 +62,10 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>648</x>
-      <y>330</y>
-      <w>174</w>
-      <h>84</h>
+      <x>927</x>
+      <y>495</y>
+      <w>261</w>
+      <h>126</h>
     </coordinates>
     <panel_attributes>&lt;&lt;singleton&gt;&gt;
 CustomerContainer
@@ -81,10 +81,10 @@ _+ getInstance : CustomerContainer_
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>702</x>
-      <y>516</y>
-      <w>96</w>
-      <h>60</h>
+      <x>1008</x>
+      <y>774</y>
+      <w>144</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
 Customer
@@ -97,10 +97,10 @@ Customer
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>756</x>
-      <y>618</y>
-      <w>96</w>
-      <h>42</h>
+      <x>1089</x>
+      <y>927</y>
+      <w>144</w>
+      <h>63</h>
     </coordinates>
     <panel_attributes>Private
 --
@@ -110,10 +110,10 @@ Customer
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>648</x>
-      <y>618</y>
-      <w>96</w>
-      <h>42</h>
+      <x>927</x>
+      <y>927</y>
+      <w>144</w>
+      <h>63</h>
     </coordinates>
     <panel_attributes>Corporate
 --
@@ -124,10 +124,10 @@ Customer
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>774</x>
-      <y>570</y>
-      <w>30</w>
-      <h>60</h>
+      <x>1116</x>
+      <y>855</y>
+      <w>45</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
     <additional_attributes>10.0;10.0;30.0;80.0</additional_attributes>
@@ -135,10 +135,10 @@ Customer
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>708</x>
-      <y>570</y>
-      <w>30</w>
-      <h>60</h>
+      <x>1017</x>
+      <y>855</y>
+      <w>45</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
     <additional_attributes>30.0;10.0;10.0;80.0</additional_attributes>
@@ -146,10 +146,10 @@ Customer
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>216</x>
-      <y>246</y>
-      <w>90</w>
-      <h>48</h>
+      <x>279</x>
+      <y>369</y>
+      <w>135</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>ItemController
 --
@@ -161,10 +161,10 @@ Customer
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>210</x>
-      <y>468</y>
-      <w>90</w>
-      <h>90</h>
+      <x>270</x>
+      <y>702</y>
+      <w>135</w>
+      <h>135</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
 Item
@@ -181,10 +181,10 @@ Item
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>168</x>
-      <y>348</y>
-      <w>174</w>
-      <h>78</h>
+      <x>207</x>
+      <y>522</y>
+      <w>261</w>
+      <h>117</h>
     </coordinates>
     <panel_attributes>&lt;&lt;singleton&gt;&gt;
 ItemContainer
@@ -200,10 +200,10 @@ _+ getInstance : ItemContainer_
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>276</x>
-      <y>624</y>
-      <w>90</w>
-      <h>126</h>
+      <x>369</x>
+      <y>936</y>
+      <w>135</w>
+      <h>189</h>
     </coordinates>
     <panel_attributes>SimpleItem
 --
@@ -223,10 +223,10 @@ _+ getInstance : ItemContainer_
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>126</x>
-      <y>624</y>
-      <w>132</w>
-      <h>60</h>
+      <x>144</x>
+      <y>936</y>
+      <w>198</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>ComplexItem
 --
@@ -238,10 +238,10 @@ _+ getInstance : ItemContainer_
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>30</x>
-      <y>510</y>
-      <w>102</w>
-      <h>42</h>
+      <x>0</x>
+      <y>765</y>
+      <w>153</w>
+      <h>63</h>
     </coordinates>
     <panel_attributes>LineItem
 --
@@ -252,10 +252,10 @@ _+ getInstance : ItemContainer_
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>264</x>
-      <y>552</y>
-      <w>60</w>
-      <h>84</h>
+      <x>351</x>
+      <y>828</y>
+      <w>90</w>
+      <h>126</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
     <additional_attributes>10.0;10.0;80.0;120.0</additional_attributes>
@@ -263,10 +263,10 @@ _+ getInstance : ItemContainer_
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>186</x>
-      <y>552</y>
-      <w>66</w>
-      <h>84</h>
+      <x>234</x>
+      <y>828</y>
+      <w>99</w>
+      <h>126</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
     <additional_attributes>90.0;10.0;10.0;120.0</additional_attributes>
@@ -274,10 +274,10 @@ _+ getInstance : ItemContainer_
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>510</x>
-      <y>420</y>
-      <w>174</w>
-      <h>84</h>
+      <x>720</x>
+      <y>630</y>
+      <w>261</w>
+      <h>126</h>
     </coordinates>
     <panel_attributes>&lt;&lt;singleton&gt;&gt;
 QuoteContainer
@@ -293,10 +293,10 @@ _+ getInstance : Container_
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>390</x>
-      <y>684</y>
-      <w>102</w>
-      <h>54</h>
+      <x>540</x>
+      <y>1026</y>
+      <w>153</w>
+      <h>81</h>
     </coordinates>
     <panel_attributes>OrderLineItem
 --
@@ -309,10 +309,10 @@ _+ getInstance : Container_
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>456</x>
-      <y>546</y>
-      <w>168</w>
-      <h>108</h>
+      <x>639</x>
+      <y>819</y>
+      <w>252</w>
+      <h>162</h>
     </coordinates>
     <panel_attributes>Quote
 --
@@ -331,10 +331,10 @@ addItem(item : OrderLineItem) : void</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>138</x>
-      <y>696</y>
-      <w>48</w>
-      <h>48</h>
+      <x>162</x>
+      <y>1044</y>
+      <w>72</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>&lt;&lt;enum&gt;&gt;
 Location
@@ -347,10 +347,10 @@ DIY
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>486</x>
-      <y>648</y>
-      <w>48</w>
-      <h>78</h>
+      <x>684</x>
+      <y>972</y>
+      <w>72</w>
+      <h>117</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 r1= items</panel_attributes>
@@ -359,10 +359,10 @@ r1= items</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>252</x>
-      <y>420</y>
-      <w>42</w>
-      <h>60</h>
+      <x>333</x>
+      <y>630</y>
+      <w>63</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 r1= items</panel_attributes>
@@ -371,10 +371,10 @@ r1= items</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>582</x>
-      <y>498</y>
-      <w>42</w>
-      <h>60</h>
+      <x>828</x>
+      <y>747</y>
+      <w>63</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 r1= quotes</panel_attributes>
@@ -383,10 +383,10 @@ r1= quotes</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>438</x>
-      <y>294</y>
-      <w>18</w>
-      <h>402</h>
+      <x>612</x>
+      <y>441</y>
+      <w>27</w>
+      <h>603</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>10.0;650.0;10.0;10.0</additional_attributes>
@@ -394,10 +394,10 @@ r1= quotes</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>180</x>
-      <y>714</y>
-      <w>108</w>
-      <h>24</h>
+      <x>225</x>
+      <y>1071</y>
+      <w>162</w>
+      <h>36</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 r1= location</panel_attributes>
@@ -406,10 +406,10 @@ r1= location</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>126</x>
-      <y>510</y>
-      <w>96</w>
-      <h>36</h>
+      <x>144</x>
+      <y>765</y>
+      <w>144</w>
+      <h>54</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 r1= item</panel_attributes>
@@ -418,10 +418,10 @@ r1= item</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>60</x>
-      <y>546</y>
-      <w>78</w>
-      <h>114</h>
+      <x>45</x>
+      <y>819</y>
+      <w>117</w>
+      <h>171</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 r1= LineItems</panel_attributes>
@@ -430,10 +430,10 @@ r1= LineItems</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>252</x>
-      <y>288</y>
-      <w>18</w>
-      <h>72</h>
+      <x>333</x>
+      <y>432</y>
+      <w>27</w>
+      <h>108</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
@@ -441,10 +441,10 @@ r1= LineItems</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>540</x>
-      <y>294</y>
-      <w>18</w>
-      <h>138</h>
+      <x>765</x>
+      <y>441</y>
+      <w>27</w>
+      <h>207</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>10.0;210.0;10.0;10.0</additional_attributes>
@@ -452,10 +452,10 @@ r1= LineItems</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>732</x>
-      <y>288</y>
-      <w>18</w>
-      <h>54</h>
+      <x>1053</x>
+      <y>432</y>
+      <w>27</w>
+      <h>81</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
@@ -463,10 +463,10 @@ r1= LineItems</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>564</x>
-      <y>276</y>
-      <w>120</w>
-      <h>18</h>
+      <x>801</x>
+      <y>414</y>
+      <w>180</w>
+      <h>27</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>180.0;10.0;10.0;10.0</additional_attributes>
@@ -474,10 +474,10 @@ r1= LineItems</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>300</x>
-      <y>276</y>
-      <w>144</w>
-      <h>18</h>
+      <x>405</x>
+      <y>414</y>
+      <w>216</w>
+      <h>27</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>10.0;10.0;220.0;10.0</additional_attributes>
@@ -485,10 +485,10 @@ r1= LineItems</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>744</x>
-      <y>408</y>
-      <w>60</w>
-      <h>120</h>
+      <x>1071</x>
+      <y>612</y>
+      <w>90</w>
+      <h>180</h>
     </coordinates>
     <panel_attributes>lt=&lt;-
 r1= customers</panel_attributes>
@@ -497,10 +497,10 @@ r1= customers</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>486</x>
-      <y>294</y>
-      <w>18</w>
-      <h>264</h>
+      <x>684</x>
+      <y>441</y>
+      <w>27</w>
+      <h>396</h>
     </coordinates>
     <panel_attributes>lt=&lt;.</panel_attributes>
     <additional_attributes>10.0;420.0;10.0;10.0</additional_attributes>
@@ -508,10 +508,10 @@ r1= customers</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>432</x>
-      <y>108</y>
-      <w>144</w>
-      <h>102</h>
+      <x>603</x>
+      <y>162</y>
+      <w>216</w>
+      <h>153</h>
     </coordinates>
     <panel_attributes>&lt;&lt;interface&gt;&gt;
 QuoteIf
@@ -529,10 +529,10 @@ QuoteIf
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>492</x>
-      <y>204</y>
-      <w>18</w>
-      <h>54</h>
+      <x>693</x>
+      <y>306</y>
+      <w>27</w>
+      <h>81</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;.</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>

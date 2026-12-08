@@ -1,6 +1,6 @@
 package model;
 
-public class SimpleIten extends Item {
+public class SimpleItem extends Item {
 	private String manufacturer;
 	private String model;
 	private double cPrice;
@@ -11,7 +11,7 @@ public class SimpleIten extends Item {
 	private int stockQuantity;
 	private int aisle;
 	private int shelf;
-	public SimpleIten(int id, String name, String discription, String category, double sPrice, String manufacturer,
+	public SimpleItem(int id, String name, String discription, String category, double sPrice, String manufacturer,
 			String model, double cPrice, double rrp, double trAll, String supplier, int sku, int stockQuantity,
 			int aisle, int shelf) {
 		super(id, name, discription, category, sPrice);
