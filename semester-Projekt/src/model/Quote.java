@@ -12,12 +12,10 @@ public class Quote {
 	private LocalDate date;
 	private LocalDate experationDate;
 	
-	public Quote(int quoterNr, double itemTotel, double discount) {
+	public Quote(int quoterNr) {
 		super();
 		this.quoterNr = quoterNr;
 		this.orderLines = new ArrayList<>();
-		this.itemTotel = itemTotel;
-		this.discount = discount;
 		date = LocalDate.now();
 		experationDate = date.plusWeeks(1);
 		
