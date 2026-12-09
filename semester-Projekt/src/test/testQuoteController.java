@@ -39,7 +39,7 @@ class testQuoteController {
 		cc.addCustomer(c2);
 
 		quoteController.addCustomer(12345678);
-		
+
 		assertNotNull(quoteController.getQuote().getCustomer());
 		assertEquals(quoteController.getQuote().getCustomer(), c);
 
