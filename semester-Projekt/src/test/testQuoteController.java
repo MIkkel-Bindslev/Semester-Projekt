@@ -6,7 +6,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import controller.QuoteController;
-import model.*;
+import model.Customer;
+import model.CustomerContainer;
+import model.Item;
+import model.ItemContainer;
+import model.OrderLineItem;
+import model.Private;
+import model.SimpleItem;
 
 
 class testQuoteController {

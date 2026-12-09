@@ -32,11 +32,16 @@ public class QuoteControllerMOC implements QuoteIf {
 
 	
 	@Override
-	public Item addItem(int id, int quantity) {
-		q.addOrderLine(new OrderLineItem(i, 1));
-		return i;
+	public OrderLineItem addItem(int id, int quantity) {
+		OrderLineItem oli = new OrderLineItem(i, 1);
+		q.addOrderLine(oli);
+		return oli;
 	}
 
+	public Quote getQuote() {
+		return q;
+	}
+	
 
 	@Override
 	public Quote confirm() {

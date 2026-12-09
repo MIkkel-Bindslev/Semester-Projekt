@@ -2,6 +2,7 @@ package controller;
 
 import model.Customer;
 import model.Item;
+import model.OrderLineItem;
 import model.Quote;
 
 public interface QuoteIf {
@@ -12,6 +13,8 @@ public interface QuoteIf {
 
 	Customer addCustomer(int phone);
 
-	Item addItem(int id, int quantity);
+	OrderLineItem addItem(int id, int quantity);
 
+	public Quote getQuote();
+	
 }

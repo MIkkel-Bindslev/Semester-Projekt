@@ -31,15 +31,16 @@ public class QuoteController implements QuoteIf {
 	}
 
 	@Override
-	public Item addItem(int id, int quantity) {
-		Item res = null;
+	public OrderLineItem addItem(int id, int quantity) {
+		OrderLineItem res = null;
 		ItemController ic = new ItemController();
 		boolean running = true;
 		while (running) {
 			Item i = ic.findItem(id);
 			if (i != null) {
-				quote.addOrderLine(new OrderLineItem(i, quantity));
-				res = i;
+				OrderLineItem oli = new OrderLineItem(i, quantity);
+				quote.addOrderLine(oli);
+				res = oli;
 			}
 
 		}
