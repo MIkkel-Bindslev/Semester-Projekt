@@ -19,9 +19,9 @@ public class QuoteController implements QuoteIf {
 	public Customer addCustomer(int phone) {
 		Customer res = null;
 		CustomerController customerController = new CustomerController();
+		Customer c = customerController.findCustomer(phone);
 		boolean running = true;
 		while (running) {
-			Customer c = customerController.findCustomer(phone);
 			if (c != null) {
 				quote.setCustomer(c);
 				res = c;
@@ -52,6 +52,12 @@ public class QuoteController implements QuoteIf {
 			return null;
 		}
 		QuoteContainer.getInstance().addQuote(quote);
+		return quote;
+
+	}
+
+	// For test
+	public Quote getQuote() {
 		return quote;
 	}
 
