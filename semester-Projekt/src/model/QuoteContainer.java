@@ -3,7 +3,7 @@ package model;
 import java.util.HashMap;
 
 public class QuoteContainer {
-	private static int NextQuoteNr;
+	private static int nextQuoteNr;
 	private static QuoteContainer instance;
 	private HashMap<Integer, Quote> quotes;
 	
@@ -16,15 +16,18 @@ public class QuoteContainer {
 	
 	private QuoteContainer() {
 		quotes = new HashMap<>();
-		NextQuoteNr = 1;
+		nextQuoteNr = 1;
 	}
 	
 		public void addQuote (Quote quote) {
-		quotes.put(NextQuoteNr, quote);
-		NextQuoteNr++;
+		quotes.put(nextQuoteNr, quote);
+		nextQuoteNr++;
 		}
 	
-	
+	public static int getNextQuoteNr() {
+		return nextQuoteNr;
+		
+	}
 		
 		
 		

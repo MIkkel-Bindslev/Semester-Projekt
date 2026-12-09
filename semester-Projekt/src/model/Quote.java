@@ -4,28 +4,28 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Quote {
-	private int quoterNr;
+	private int quoteNr;
 	private Customer customer;
 	private ArrayList<OrderLineItem> orderLines;
-	private double itemTotel;
+	private double itemTotal;
 	private double discount;
 	private LocalDate date;
 	private LocalDate experationDate;
 	
-	public Quote(int quoterNr) {
+	public Quote(int quoteNr) {
 		super();
-		this.quoterNr = quoterNr;
+		this.quoteNr = quoteNr;
 		this.orderLines = new ArrayList<>();
 		date = LocalDate.now();
 		experationDate = date.plusWeeks(1);
 		
 	}
 	
-	public int getQuoterNr() {
-		return quoterNr;
+	public int getquoteNr() {
+		return quoteNr;
 	}
-	public void setQuoterNr(int quoterNr) {
-		this.quoterNr = quoterNr;
+	public void setquoteNr(int quoteNr) {
+		this.quoteNr = quoteNr;
 	}
 	public Customer getCustomer() {
 		return customer;
@@ -40,11 +40,11 @@ public class Quote {
 	public void setOrderLines(ArrayList<OrderLineItem> orderLines) {
 		this.orderLines = orderLines;
 	}
-	public double getItemTotel() {
-		return itemTotel;
+	public double getItemTotal() {
+		return itemTotal;
 	}
-	public void setItemTotel(double itemTotel) {
-		this.itemTotel = itemTotel;
+	public void setItemTotal(double itemTotal) {
+		this.itemTotal = itemTotal;
 	}
 	public double getDiscount() {
 		return discount;

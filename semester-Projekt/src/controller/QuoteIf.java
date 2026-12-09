@@ -7,11 +7,9 @@ import model.Quote;
 public interface QuoteIf {
 
 	public void createQuote();
-	public void addCustomer();
-	public Customer findCustomer();
-	public void addItem();
-	public Item findItem();
 	public Quote confirm();
+	void addCustomer(int phone);
+	void addItem(int id, int quantity);
 	
 	
 }
