@@ -5,11 +5,16 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import controller.ItemController;
 import controller.QuoteController;
 import model.Customer;
 import model.CustomerContainer;
+import model.ItemContainer;
+import model.OrderLineItem;
 import model.Private;
 import model.Quote;
+import model.SimpleItem;
+import model.Item;
 
 class testQuoteController {
 
@@ -43,6 +48,21 @@ class testQuoteController {
 		assertNotNull(quoteController.getQuote().getCustomer());
 		assertEquals(quoteController.getQuote().getCustomer(), c);
 
+	}
+	
+	@Test
+	void addItem() {
+		Item i = new SimpleItem(1, "screwdriver", "en metalpind som kan bruges til at skrue skuer", "Værktøj", 15.95, "Bosh", "Turner 2", 10, 1699, 0.1, "Skrewdriver suplier ApS", 1234, 5, 6, 2);
+		ItemContainer ic = ItemContainer.getInstance();
+		ic.addItem(i);
+		OrderLineItem oli = new OrderLineItem(i, 2);
+		
+		quoteController.getQuote().addOrderLine(oli);
+		
+		assertNotNull(quoteController.getQuote().getOrderLines());
+		assertNotNull(quoteController.getQuote().getOrderLines().contains(oli));
+		
+		
 	}
 
 }

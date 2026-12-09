@@ -35,7 +35,7 @@ public class Quote {
 		this.customer = customer;
 	}
 	public ArrayList<OrderLineItem> getOrderLines() {
-		return orderLines;
+		return new ArrayList<OrderLineItem>(orderLines);
 	}
 	public void setOrderLines(ArrayList<OrderLineItem> orderLines) {
 		this.orderLines = orderLines;
