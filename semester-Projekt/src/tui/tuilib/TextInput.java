@@ -21,16 +21,22 @@ public class TextInput {
 		return res;
 	}
 
-	public int inputInt(String prompt) {
+	public int inputInt(String prompt) throws RuntimeException {
 		boolean valid = false;
 		int res = 0;
 		while (!valid) {
 			prompt(prompt);
 			if (scanner.hasNextInt()) {
 				res = scanner.nextInt();
-				valid = true;
-			} else {
-				System.out.println("Input must be a whole number");
+				if (res <= 0) {
+					valid = true;
+				}
+			} 
+			else if (scanner.next().equalsIgnoreCase("cancel")) {
+				throw new RuntimeException();
+			}
+			if (!valid) {
+				System.out.println("Input must be a positive whole number");
 			}
 			scanner.nextLine();
 			System.out.println();
