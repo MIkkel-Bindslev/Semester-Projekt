@@ -8,8 +8,8 @@ public interface QuoteIf {
 
 	public void createQuote();
 	public Quote confirm();
-	void addCustomer(int phone);
-	void addItem(int id, int quantity);
+	Customer addCustomer(int phone);
+	Item addItem(int id, int quantity);
 	
 	
 }

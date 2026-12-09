@@ -18,31 +18,34 @@ public class QuoteController implements QuoteIf {
 	}
 
 	@Override
-	public void addCustomer(int phone) {
+	public Customer addCustomer(int phone) {
+		Customer res = null;
 		CustomerController customerController = new CustomerController();
 		boolean running = true;
 		while(running) {
 			Customer c = customerController.findCustomer(phone);
 			if(c != null) {
 				quote.setCustomer(c); 
-				
+				res = c;
 			}
 		}
-		
+		return res;
 	}
 
 	@Override
-	public void addItem(int id, int quantity) {
+	public Item addItem(int id, int quantity) {
+		Item res = null;
 		ItemController ic = new ItemController();
 		boolean running = true;
 		while(running) {
 			Item i = ic.findItem(id);
 			if (i != null) {
 				quote.addOrderLine(new OrderLineItem(i, quantity));
+				res = i;
 			}
 			
 		}
-		
+		return res;
 	}
 
 

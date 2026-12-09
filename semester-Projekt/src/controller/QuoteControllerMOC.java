@@ -25,28 +25,23 @@ public class QuoteControllerMOC implements QuoteIf {
 	}
 
 	@Override
-	public void addCustomer() {
+	public Customer addCustomer(int phone) {
 		q.setCustomer(c);
-	}
-
-	@Override
-	public Customer findCustomer() {
 		return c;
 	}
 
+	
 	@Override
-	public void addItem() {
+	public Item addItem(int id, int quantity) {
 		q.addOrderLine(new OrderLineItem(i, 1));
-	}
-
-	@Override
-	public Item findItem() {
 		return i;
 	}
+
 
 	@Override
 	public Quote confirm() {
 		return q;
 	}
 
+	
 }

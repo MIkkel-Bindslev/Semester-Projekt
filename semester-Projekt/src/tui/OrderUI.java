@@ -7,7 +7,9 @@ public class OrderUI {
 	
 	private QuoteIf qif = new QuoteControllerMOC();
 	
-	
+	public OrderUI() {
+		
+	}
 	
 	
 }
