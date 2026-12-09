@@ -48,8 +48,11 @@ public class QuoteController implements QuoteIf {
 
 	@Override
 	public Quote confirm() {
-		// TODO Auto-generated method stub
-		return null;
+		if(quote == null || quote.getCustomer() == null) {
+			return null;
+			}
+		QuoteContainer.getInstance().addQuote(quote);
+		return quote;
 	}
 	
 	
