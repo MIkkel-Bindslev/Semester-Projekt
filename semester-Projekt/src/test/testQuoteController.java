@@ -7,14 +7,8 @@ import org.junit.jupiter.api.Test;
 
 import controller.ItemController;
 import controller.QuoteController;
-import model.Customer;
-import model.CustomerContainer;
-import model.ItemContainer;
-import model.OrderLineItem;
-import model.Private;
-import model.Quote;
-import model.SimpleItem;
-import model.Item;
+import package model*;
+
 
 class testQuoteController {
 
