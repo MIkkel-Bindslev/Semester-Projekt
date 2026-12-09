@@ -12,9 +12,7 @@ public class QuoteController implements QuoteIf {
 	@Override
 	public void createQuote() {
 		quote = new Quote(QuoteContainer.getNextQuoteNr());
-		
-		
-		
+
 	}
 
 	@Override
@@ -22,10 +20,10 @@ public class QuoteController implements QuoteIf {
 		Customer res = null;
 		CustomerController customerController = new CustomerController();
 		boolean running = true;
-		while(running) {
+		while (running) {
 			Customer c = customerController.findCustomer(phone);
-			if(c != null) {
-				quote.setCustomer(c); 
+			if (c != null) {
+				quote.setCustomer(c);
 				res = c;
 			}
 		}
@@ -37,29 +35,24 @@ public class QuoteController implements QuoteIf {
 		Item res = null;
 		ItemController ic = new ItemController();
 		boolean running = true;
-		while(running) {
+		while (running) {
 			Item i = ic.findItem(id);
 			if (i != null) {
 				quote.addOrderLine(new OrderLineItem(i, quantity));
 				res = i;
 			}
-			
+
 		}
 		return res;
 	}
 
-
 	@Override
 	public Quote confirm() {
-		if(quote == null || quote.getCustomer() == null) {
+		if (quote == null || quote.getCustomer() == null) {
 			return null;
-			}
+		}
 		QuoteContainer.getInstance().addQuote(quote);
 		return quote;
 	}
-	
-	
-	
-	
 
 }
