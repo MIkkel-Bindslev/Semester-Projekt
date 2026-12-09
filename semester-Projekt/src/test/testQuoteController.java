@@ -5,9 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import controller.ItemController;
 import controller.QuoteController;
-import package model*;
+import model.*;
 
 
 class testQuoteController {
