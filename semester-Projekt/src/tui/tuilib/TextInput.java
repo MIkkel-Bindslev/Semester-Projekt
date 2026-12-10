@@ -28,7 +28,7 @@ public class TextInput {
 			prompt(prompt);
 			if (scanner.hasNextInt()) {
 				res = scanner.nextInt();
-				if (res <= 0) {
+				if (res >= 0) {
 					valid = true;
 				}
 			} 

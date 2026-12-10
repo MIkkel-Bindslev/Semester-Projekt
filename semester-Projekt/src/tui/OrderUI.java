@@ -3,14 +3,17 @@ package tui;
 import controller.QuoteController;
 import controller.QuoteControllerMOC;
 import controller.QuoteIf;
+import model.ComplexItem;
+import model.Corporate;
 import model.Customer;
 import model.Item;
+import model.LineItem;
 import model.OrderLineItem;
 import model.Quote;
 import tui.tuilib.*;
 
 public class OrderUI {
-
+	//TODO change to non-MOC controller
 	private QuoteIf qif = new QuoteControllerMOC();
 
 	public OrderUI() {
@@ -50,10 +53,19 @@ public class OrderUI {
 					tc.addOption("Confirm quote");
 				}
 				switch (tc.prompt(true)) {
-				case "add item":
+				case "Add item":
 					addedItem = addItem();
 					break;
-				case "confirm":
+				case "Confirm quote":
+					tc = new TextChoice<>("Delivery or Pickup?" , new StringRenderer());
+					tc.addOption("Delivery");
+					tc.addOption("Pickup");
+					switch (tc.prompt(false)) {
+					case "Pickup":
+						qif.getQuote().setDiscount(qif.getQuote().getDiscount() + 0.05); //add pickup discount
+						break;
+						default:
+					}
 					printQuote(qif.confirm());
 					confirmed = true;
 					break;
@@ -105,11 +117,12 @@ public class OrderUI {
 	
 	private void printCustomer(Customer c) {
 		System.out.println("----------");
-		System.out.println("Name: "+ c.getName());
-		System.out.println("Phone: "+ c.getPhone());
-		System.out.println("Email: "+ c.getEmail());
-		//TODO print more if corporate
-		System.out.println("----------");
+		System.out.printf("Name: %s\t Phone: %d\t Email: %s", c.getName(), c.getPhone(), c.getEmail());
+		if (c instanceof Corporate) {
+			Corporate cc = (Corporate) c;
+			System.out.printf("\t CVR: %d\t Adress \s", cc.getCvr(), cc.getAdress());
+		}
+		System.out.println("\n----------");
 	}
 	
 	private void printOrderLineItem(OrderLineItem oli) {
@@ -119,19 +132,24 @@ public class OrderUI {
 		System.out.println("Description: " + i.getDiscription());
 		System.out.println("Price: " + i.getsPrice());
 		System.out.println("Quantity: " + oli.getQuantity());
-		//TODO print more if complex item
+		if (i instanceof ComplexItem) {
+			ComplexItem ci = (ComplexItem) i;
+			for (LineItem li : ci.getLineItems()) {
+				printOrderLineItem(new OrderLineItem(li.getItem(),li.getQuantity()));
+			}
+		}
 		System.out.println("----------");
 	}
 	
 	private void printQuote(Quote q) {
 		System.out.println("----------");
 		System.out.println("Quote nr: " + q.getquoteNr());
+		System.out.println("Item total: " + q.getItemTotal());
 		System.out.println("Discount: " + q.getDiscount());
 		System.out.println("Total: " + (q.getItemTotal() - q.getItemTotal() * q.getDiscount()));
 		for (OrderLineItem oli : qif.getQuote().getOrderLines()) {
 			printOrderLineItem(oli);
 		}
-		System.out.println("----------");
 	}
 
 }

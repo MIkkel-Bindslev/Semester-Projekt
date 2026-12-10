@@ -1,11 +1,15 @@
 package controller;
 
+import model.Corporate;
 import model.Customer;
 import model.Item;
+import model.LineItem;
 import model.OrderLineItem;
 import model.Private;
 import model.Quote;
 import model.SimpleItem;
+import tui.tuilib.StringRenderer;
+import tui.tuilib.TextChoice;
 
 public class QuoteControllerMOC implements QuoteIf {
 
@@ -33,7 +37,7 @@ public class QuoteControllerMOC implements QuoteIf {
 	
 	@Override
 	public OrderLineItem addItem(int id, int quantity) {
-		OrderLineItem oli = new OrderLineItem(i, 1);
+		OrderLineItem oli = new OrderLineItem(i, quantity);
 		q.addOrderLine(oli);
 		return oli;
 	}
@@ -45,6 +49,7 @@ public class QuoteControllerMOC implements QuoteIf {
 
 	@Override
 	public Quote confirm() {
+		q.confirm();
 		return q;
 	}
 

@@ -49,9 +49,7 @@ public class QuoteController implements QuoteIf {
 
 	@Override
 	public Quote confirm() {
-		if (quote == null || quote.getCustomer() == null) {
-			return null;
-		}
+		quote.confirm();
 		QuoteContainer.getInstance().addQuote(quote);
 		return quote;
 

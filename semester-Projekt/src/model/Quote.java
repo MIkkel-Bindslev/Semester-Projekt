@@ -21,6 +21,18 @@ public class Quote {
 		
 	}
 	
+	public void confirm() {
+		for (OrderLineItem li : orderLines) {
+			itemTotal += li.getItem().getsPrice() * li.getQuantity();
+		}
+		if (itemTotal >= 50000) {
+			discount += 0.05;		//add quantity discount
+		}
+		if (customer instanceof Corporate) {
+			discount += 0.1;		//add corporate discount
+		}
+	}
+	
 	public int getquoteNr() {
 		return quoteNr;
 	}

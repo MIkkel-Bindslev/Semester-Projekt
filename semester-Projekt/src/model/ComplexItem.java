@@ -10,6 +10,8 @@ public class ComplexItem extends Item {
 		lineItems = new ArrayList<>();
 	}
 	
-	
+	public ArrayList<LineItem> getLineItems() {
+		return new ArrayList<LineItem>(lineItems);
+	}
 	
 }
