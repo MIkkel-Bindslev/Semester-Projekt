@@ -14,4 +14,8 @@ public class ComplexItem extends Item {
 		return new ArrayList<LineItem>(lineItems);
 	}
 	
+	public void addLineItem(LineItem li) {
+		lineItems.add(li);
+	}
+	
 }

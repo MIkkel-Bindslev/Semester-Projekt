@@ -14,7 +14,7 @@ import tui.tuilib.*;
 
 public class OrderUI {
 	//TODO change to non-MOC controller
-	private QuoteIf qif = new QuoteControllerMOC();
+	private QuoteIf qif = new QuoteController();
 
 	public OrderUI() {
 		boolean running = true;
