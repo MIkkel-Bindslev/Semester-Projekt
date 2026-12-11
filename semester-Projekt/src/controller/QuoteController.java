@@ -20,12 +20,9 @@ public class QuoteController implements QuoteIf {
 		Customer res = null;
 		CustomerController customerController = new CustomerController();
 		Customer c = customerController.findCustomer(phone);
-		boolean running = true;
-		while (running) {
-			if (c != null) {
+		if (c != null) {
 				quote.setCustomer(c);
 				res = c;
-			}
 		}
 		return res;
 	}
@@ -34,16 +31,13 @@ public class QuoteController implements QuoteIf {
 	public OrderLineItem addItem(int id, int quantity) {
 		OrderLineItem res = null;
 		ItemController ic = new ItemController();
-		boolean running = true;
-		while (running) {
+		
 			Item i = ic.findItem(id);
 			if (i != null) {
 				OrderLineItem oli = new OrderLineItem(i, quantity);
 				quote.addOrderLine(oli);
 				res = oli;
 			}
-
-		}
 		return res;
 	}
 

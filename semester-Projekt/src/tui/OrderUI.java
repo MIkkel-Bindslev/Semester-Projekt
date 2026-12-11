@@ -108,6 +108,7 @@ public class OrderUI {
 		if (oli != null) {
 			res = true;
 			printOrderLineItem(oli);
+			printBorder();
 		}
 		else {
 			System.out.println("No item with a matching id could be found");
@@ -116,40 +117,34 @@ public class OrderUI {
 	}
 	
 	private void printCustomer(Customer c) {
-		System.out.println("----------");
+		printBorder();
 		System.out.printf("Name: %s\t Phone: %d\t Email: %s", c.getName(), c.getPhone(), c.getEmail());
 		if (c instanceof Corporate) {
 			Corporate cc = (Corporate) c;
-			System.out.printf("\t CVR: %d\t Adress \s", cc.getCvr(), cc.getAdress());
+			System.out.printf("\t CVR: %d\t Adress: %s", cc.getCvr(), cc.getAdress());
 		}
-		System.out.println("\n----------");
+		System.out.println();
+		printBorder();
 	}
 	
 	private void printOrderLineItem(OrderLineItem oli) {
 		Item i = oli.getItem();
-		System.out.println("----------");
-		System.out.println("Name: " + i.getName());
-		System.out.println("Description: " + i.getDiscription());
-		System.out.println("Price: " + i.getsPrice());
-		System.out.println("Quantity: " + oli.getQuantity());
-		if (i instanceof ComplexItem) {
-			ComplexItem ci = (ComplexItem) i;
-			for (LineItem li : ci.getLineItems()) {
-				printOrderLineItem(new OrderLineItem(li.getItem(),li.getQuantity()));
-			}
-		}
-		System.out.println("----------");
+		printBorder();
+		System.out.printf("Name: %s\n Description: %s\n Price: %.2f\n Quantity: %d\n", i.getName(), i.getDiscription(), i.getsPrice(), oli.getQuantity());
 	}
 	
 	private void printQuote(Quote q) {
-		System.out.println("----------");
+		printBorder();
 		System.out.println("Quote nr: " + q.getquoteNr());
-		System.out.println("Item total: " + q.getItemTotal());
-		System.out.println("Discount: " + q.getDiscount());
-		System.out.println("Total: " + (q.getItemTotal() - q.getItemTotal() * q.getDiscount()));
+		System.out.printf("Item total: %.2f \n Discount: %.2f\n Total: %.2f\n", q.getItemTotal(), q.getDiscount(), (q.getItemTotal() - q.getItemTotal() * q.getDiscount()));
 		for (OrderLineItem oli : qif.getQuote().getOrderLines()) {
 			printOrderLineItem(oli);
 		}
+		printBorder();
+		}
+	
+	private void printBorder() {
+		System.out.println("----------");
 	}
 
 }
