@@ -34,7 +34,9 @@ public class ItemContainer {
 		return nextIdNr++;
 	}
 	
-
+	public void deleteItem(int id) {
+		items.remove(id);
+	}
 	
 	
 

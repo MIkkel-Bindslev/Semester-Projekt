@@ -1,15 +1,11 @@
 package controller;
 
-import model.Corporate;
 import model.Customer;
 import model.Item;
-import model.LineItem;
 import model.OrderLineItem;
 import model.Private;
 import model.Quote;
 import model.SimpleItem;
-import tui.tuilib.StringRenderer;
-import tui.tuilib.TextChoice;
 
 public class QuoteControllerMOC implements QuoteIf {
 

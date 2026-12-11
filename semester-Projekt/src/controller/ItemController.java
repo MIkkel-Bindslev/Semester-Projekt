@@ -9,6 +9,7 @@ public class ItemController {
 
 	private ComplexItem complexItem;
 	
+	
 	public Item findItem(int id) {
 		return ItemContainer.getInstance().findItem(id);
 
@@ -17,8 +18,8 @@ public class ItemController {
 	public void createSimpleItem(String name, String discription, String category, double sPrice, String manufacturer,
 			String model, double cPrice, double rrp, double trAll, String supplier, int sku, int stockQuantity,
 			int aisle, int shelf) {
-		new SimpleItem(ItemContainer.getNextIdNr(), name, discription, category, sPrice, manufacturer, model, cPrice, rrp, trAll, supplier, sku, stockQuantity, aisle, shelf);
-	
+		SimpleItem si = new SimpleItem(ItemContainer.getNextIdNr(), name, discription, category, sPrice, manufacturer, model, cPrice, rrp, trAll, supplier, sku, stockQuantity, aisle, shelf);
+		ItemContainer.getInstance().addItem(si);
 	}
 	
 	
@@ -26,8 +27,11 @@ public class ItemController {
 		complexItem = new ComplexItem(ItemContainer.getNextIdNr(), name, description, category, sPrice);
 		
 	}
-	
-	
+
+	public void deleteItem(int id) {
+		ItemContainer.getInstance().deleteItem(id);
+		
+	}
 	
 	public void confirmComplexItem() {
 		ItemContainer.getInstance().addItem(complexItem);

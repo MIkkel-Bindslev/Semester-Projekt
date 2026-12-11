@@ -1,7 +1,6 @@
 package controller;
 
 import model.Customer;
-import model.Item;
 import model.OrderLineItem;
 import model.Quote;
 
