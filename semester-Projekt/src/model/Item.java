@@ -1,13 +1,13 @@
 package model;
 
 public abstract class Item {
-	
+
 	private int id;
 	private String name;
 	private String discription;
 	private String category;
 	private double sPrice;
-	
+
 	public Item(int id, String name, String discription, String category, double sPrice) {
 		super();
 		this.id = id;
@@ -56,6 +56,5 @@ public abstract class Item {
 	public void setsPrice(double sPrice) {
 		this.sPrice = sPrice;
 	}
-	
-	
+
 }
