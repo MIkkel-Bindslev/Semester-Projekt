@@ -6,7 +6,7 @@ public class ItemContainer {
 	private static ItemContainer instance;
 	private HashMap<Integer, Item> items;
 	
-	private static int nextIdNr;
+	private static int nextIdNr = 1;
 	
 	public static ItemContainer getInstance() {
 		if (instance == null) {
@@ -17,7 +17,6 @@ public class ItemContainer {
 	
 	private ItemContainer() {
 		items = new HashMap<>();
-		nextIdNr = 1;
 	}
 	
 	public void addItem(Item item) {

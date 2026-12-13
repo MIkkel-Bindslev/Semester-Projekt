@@ -1,7 +1,5 @@
 package tui;
 
-import javax.security.auth.callback.TextInputCallback;
-
 import controller.ItemController;
 import model.ComplexItem;
 import model.Item;
@@ -18,7 +16,7 @@ public class ItemUI {
 	private PrintUI pui = new PrintUI();
 
 	public ItemUI() {
-		try {
+		//try {
 			boolean running = true;
 			while (running) {
 				TextChoice<String> tc = new TextChoice<>("Item menu", new StringRenderer());
@@ -27,13 +25,17 @@ public class ItemUI {
 				tc.addOption("Update item");
 				tc.addOption("Delete item");
 				switch (tc.prompt(true)) {
-				case "AddItem":
+				case "Add item":
+					addItem();
 					break;
 				case "View item":
+					viewItem();
 					break;
 				case "Update item":
+					updateItem();
 					break;
 				case "Delete item":
+					deleteItem();
 					break;
 				default:
 					running = false;
@@ -41,11 +43,11 @@ public class ItemUI {
 				}
 			}
 
-		} catch (RuntimeException e) {
-		}
+		//} catch (RuntimeException e) {
+		//}
 	}
 
-	public void addItem() {
+	private void addItem() {
 		ItemController ic = new ItemController();
 		try {
 			TextInput ti = new TextInput();
@@ -106,7 +108,7 @@ public class ItemUI {
 		}
 	}
 	
-	public boolean addLineItem(ItemController ic, TextInput ti, ComplexItem ci) {
+	private boolean addLineItem(ItemController ic, TextInput ti, ComplexItem ci) {
 		Boolean res = false;
 		Item i = ic.findItem(ti.inputInt("Item id"));
 		int quantity = ti.inputInt("quantity");
@@ -117,12 +119,13 @@ public class ItemUI {
 		return res;
 	}
 
-	public void viewItem() {
+	private void viewItem() {
 		Item i = findItem();
+		if (i != null) {
 		if (i instanceof SimpleItem && new TextInput().inputBoolean("View full item")) {
 			pui.printFullItem((SimpleItem)i);
 		}
-		else if (new TextInput().inputBoolean("View order-lines")) {
+		else if (i instanceof ComplexItem && new TextInput().inputBoolean("View order-lines")) {
 			ComplexItem ci = (ComplexItem)i;
 			for (LineItem li : ci.getLineItems()) {
 				OrderLineItem oli = new OrderLineItem(li.getItem(),li.getQuantity());
@@ -130,17 +133,22 @@ public class ItemUI {
 			}
 			pui.printBorder();
 		}
+		}
 	}
 
-	public void updateItem() {
+	private void updateItem() {
 		Item i = findItem();
 		TextChoice<String> tc = new TextChoice<>("What do you wish to update?", new StringRenderer());
 		tc.addOption("Name");
 		tc.addOption("Description");
 		tc.addOption("Category");
 		tc.addOption("Selling price");
+		
+		SimpleItem si = null;
+		ComplexItem ci = null;
 		if (i instanceof ComplexItem) {
 			tc.addOption("Items");
+			ci = (ComplexItem)i;
 		}
 		else {
 			tc.addOption("Manufacturer");
@@ -153,10 +161,9 @@ public class ItemUI {
 			tc.addOption("Location");
 			tc.addOption("Aisle");
 			tc.addOption("Shelf");
+			si = (SimpleItem)i;
 		}
 		TextInput ti = new TextInput();
-		SimpleItem si = (SimpleItem)i;
-		ComplexItem ci = (ComplexItem)i;
 		switch (tc.prompt(true)) {
 		case "Name":
 			i.setName(ti.inputString("Name"));
@@ -214,14 +221,14 @@ public class ItemUI {
 		}
 	}
 
-	public void deleteItem() {
+	private void deleteItem() {
 		Item i = findItem();
 		if (i != null && new TextInput().inputBoolean("Are you sure you want to delete this item?")) {
 			new ItemController().deleteItem(i.getId());
 		}
 	}
 
-	public Item findItem() {
+	private Item findItem() {
 		try {
 			ItemController ic = new ItemController();
 			TextInput ti = new TextInput();
