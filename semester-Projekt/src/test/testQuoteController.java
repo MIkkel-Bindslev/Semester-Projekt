@@ -10,6 +10,7 @@ import model.Customer;
 import model.CustomerContainer;
 import model.Item;
 import model.ItemContainer;
+import model.Location;
 import model.OrderLineItem;
 import model.Private;
 import model.SimpleItem;
@@ -51,7 +52,7 @@ class testQuoteController {
 	
 	@Test
 	void addItem() {
-		Item i = new SimpleItem(1, "screwdriver", "en metalpind som kan bruges til at skrue skuer", "Værktøj", 15.95, "Bosh", "Turner 2", 10, 1699, 0.1, "Skrewdriver suplier ApS", 1234, 5, 6, 2);
+		Item i = new SimpleItem(1, "screwdriver", "en metalpind som kan bruges til at skrue skuer", "Værktøj", 15.95, "Bosh", "Turner 2", 10, 1699, 0.1, "Skrewdriver suplier ApS", 1234, 5, Location.DIY, 6, 2);
 		ItemContainer ic = ItemContainer.getInstance();
 		ic.addItem(i);
 		OrderLineItem oli = new OrderLineItem(i, 2);

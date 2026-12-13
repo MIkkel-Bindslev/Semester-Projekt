@@ -33,11 +33,11 @@ public abstract class Item {
 		this.name = name;
 	}
 
-	public String getDiscription() {
+	public String getDescription() {
 		return discription;
 	}
 
-	public void setDiscription(String discription) {
+	public void setDescription(String discription) {
 		this.discription = discription;
 	}
 

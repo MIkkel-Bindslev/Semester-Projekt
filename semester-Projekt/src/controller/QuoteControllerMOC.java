@@ -2,6 +2,7 @@ package controller;
 
 import model.Customer;
 import model.Item;
+import model.Location;
 import model.OrderLineItem;
 import model.Private;
 import model.Quote;
@@ -16,7 +17,7 @@ public class QuoteControllerMOC implements QuoteIf {
 	
 	public QuoteControllerMOC() {
 		c= new Private("Banana Joe", 12345678, "Joe@gmail.com");
-		i= new SimpleItem(1, "screwdriver", "en metalpind som kan bruges til at skrue skuer", "Værktøj", 15.95, "Bosh", "Turner 2", 10, 1699, 0.1, "Skrewdriver suplier ApS", 1234, 5, 6, 2);
+		i= new SimpleItem(1, "screwdriver", "en metalpind som kan bruges til at skrue skuer", "Værktøj", 15.95, "Bosh", "Turner 2", 10, 1699, 0.1, "Skrewdriver suplier ApS", 1234, 5, Location.DIY, 6, 2);
 	}
 	
 	@Override

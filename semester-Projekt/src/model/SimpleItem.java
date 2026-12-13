@@ -9,12 +9,13 @@ public class SimpleItem extends Item {
 	private String supplier;
 	private int sku;
 	private int stockQuantity;
+	private Location location;
 	private int aisle;
 	private int shelf;
 	
 	public SimpleItem(int id, String name, String discription, String category, double sPrice, String manufacturer,
 			String model, double cPrice, double rrp, double trAll, String supplier, int sku, int stockQuantity,
-			int aisle, int shelf) {
+			Location location, int aisle, int shelf) {
 		super(id, name, discription, category, sPrice);
 		this.manufacturer = manufacturer;
 		this.model = model;
@@ -24,6 +25,7 @@ public class SimpleItem extends Item {
 		this.supplier = supplier;
 		this.sku = sku;
 		this.stockQuantity = stockQuantity;
+		this.location = location;
 		this.aisle = aisle;
 		this.shelf = shelf;
 	}
@@ -74,6 +76,12 @@ public class SimpleItem extends Item {
 	}
 	public void setStockQuantity(int stockQuantity) {
 		this.stockQuantity = stockQuantity;
+	}
+	public Location getLocation() {
+		return location;
+	}
+	public void setLocation(Location location) {
+		this.location = location;
 	}
 	public int getAisle() {
 		return aisle;
