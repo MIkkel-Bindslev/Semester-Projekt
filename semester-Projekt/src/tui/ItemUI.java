@@ -68,7 +68,7 @@ public class ItemUI {
 					}
 					switch (tc.prompt(true)) {
 					case "Add item":
-						addedItem = addLineItem(ic, ti, ic.getComplexItem());
+						addedItem = addLineItem(ic.getComplexItem());
 						break;
 					case "Confirm items":
 						ic.confirmComplexItem();
@@ -114,7 +114,7 @@ public class ItemUI {
 		Item i = ic.findItem(ti.inputInt("Item id"));
 		int quantity = ti.inputInt("quantity");
 		if (i != null) {
-			ci.addLineItem(i, quantity);
+			ci.addLineItem(i, quantity);	
 			res = true;
 		}
 		return res;
@@ -214,7 +214,7 @@ public class ItemUI {
 			}
 			break;
 		case "Items":
-			addLineItem(new ItemController(), ti, ci);
+			addLineItem(ci);
 			break;
 		default:
 		}
