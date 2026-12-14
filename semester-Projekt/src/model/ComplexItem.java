@@ -17,6 +17,5 @@ public class ComplexItem extends Item {
 	public void addLineItem(Item i, int quantity) {
 		lineItems.add(new LineItem(i,quantity));
 	}
-	
-	
+
 }

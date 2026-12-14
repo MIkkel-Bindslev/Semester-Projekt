@@ -16,35 +16,35 @@ public class ItemUI {
 	private PrintUI pui = new PrintUI();
 
 	public ItemUI() {
-		//try {
-			boolean running = true;
-			while (running) {
-				TextChoice<String> tc = new TextChoice<>("Item menu", new StringRenderer());
-				tc.addOption("Add item");
-				tc.addOption("View item");
-				tc.addOption("Update item");
-				tc.addOption("Delete item");
-				switch (tc.prompt(true)) {
-				case "Add item":
-					addItem();
-					break;
-				case "View item":
-					viewItem();
-					break;
-				case "Update item":
-					updateItem();
-					break;
-				case "Delete item":
-					deleteItem();
-					break;
-				default:
-					running = false;
-					break;
-				}
+		// try {
+		boolean running = true;
+		while (running) {
+			TextChoice<String> tc = new TextChoice<>("Item menu", new StringRenderer());
+			tc.addOption("Add item");
+			tc.addOption("View item");
+			tc.addOption("Update item");
+			tc.addOption("Delete item");
+			switch (tc.prompt(true)) {
+			case "Add item":
+				addItem();
+				break;
+			case "View item":
+				viewItem();
+				break;
+			case "Update item":
+				updateItem();
+				break;
+			case "Delete item":
+				deleteItem();
+				break;
+			default:
+				running = false;
+				break;
 			}
+		}
 
-		//} catch (RuntimeException e) {
-		//}
+		// } catch (RuntimeException e) {
+		// }
 	}
 
 	private void addItem() {
@@ -107,7 +107,6 @@ public class ItemUI {
 		} catch (RuntimeException e) {
 		}
 	}
-	
 	private boolean addLineItem(ComplexItem ci) {
 		Boolean res = false;
 		ItemController ic = new ItemController();
@@ -116,7 +115,7 @@ public class ItemUI {
 		int quantity = ti.inputInt("quantity");
 		if (i != null) {
 			ci.addLineItem(i, quantity);
-			res= true;
+			res = true;
 		}
 		return res;
 	}
@@ -124,17 +123,16 @@ public class ItemUI {
 	private void viewItem() {
 		Item i = findItem();
 		if (i != null) {
-		if (i instanceof SimpleItem && new TextInput().inputBoolean("View full item")) {
-			pui.printFullItem((SimpleItem)i);
-		}
-		else if (i instanceof ComplexItem && new TextInput().inputBoolean("View order-lines")) {
-			ComplexItem ci = (ComplexItem)i;
-			for (LineItem li : ci.getLineItems()) {
-				OrderLineItem oli = new OrderLineItem(li.getItem(),li.getQuantity());
-				pui.printOrderLineItem(oli);
+			if (i instanceof SimpleItem && new TextInput().inputBoolean("View full item")) {
+				pui.printFullItem((SimpleItem) i);
+			} else if (i instanceof ComplexItem && new TextInput().inputBoolean("View order-lines")) {
+				ComplexItem ci = (ComplexItem) i;
+				for (LineItem li : ci.getLineItems()) {
+					OrderLineItem oli = new OrderLineItem(li.getItem(), li.getQuantity());
+					pui.printOrderLineItem(oli);
+				}
+				pui.printBorder();
 			}
-			pui.printBorder();
-		}
 		}
 	}
 
@@ -145,14 +143,13 @@ public class ItemUI {
 		tc.addOption("Description");
 		tc.addOption("Category");
 		tc.addOption("Selling price");
-		
+
 		SimpleItem si = null;
 		ComplexItem ci = null;
 		if (i instanceof ComplexItem) {
 			tc.addOption("Items");
-			ci = (ComplexItem)i;
-		}
-		else {
+			ci = (ComplexItem) i;
+		} else {
 			tc.addOption("Manufacturer");
 			tc.addOption("Model");
 			tc.addOption("Cost price");
@@ -163,7 +160,7 @@ public class ItemUI {
 			tc.addOption("Location");
 			tc.addOption("Aisle");
 			tc.addOption("Shelf");
-			si = (SimpleItem)i;
+			si = (SimpleItem) i;
 		}
 		TextInput ti = new TextInput();
 		switch (tc.prompt(true)) {
@@ -219,7 +216,7 @@ public class ItemUI {
 		case "Items":
 			addLineItem(new ItemController(), ti, ci);
 			break;
-			default:
+		default:
 		}
 	}
 
