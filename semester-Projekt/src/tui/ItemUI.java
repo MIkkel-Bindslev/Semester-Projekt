@@ -108,8 +108,10 @@ public class ItemUI {
 		}
 	}
 	
-	private boolean addLineItem(ItemController ic, TextInput ti, ComplexItem ci) {
+	private boolean addLineItem(ComplexItem ci) {
 		Boolean res = false;
+		ItemController ic = new ItemController();
+		TextInput ti = new TextInput();
 		Item i = ic.findItem(ti.inputInt("Item id"));
 		int quantity = ti.inputInt("quantity");
 		if (i != null) {
