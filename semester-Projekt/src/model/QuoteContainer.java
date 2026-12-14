@@ -6,8 +6,6 @@ public class QuoteContainer {
 	private static int nextQuoteNr;
 	private static QuoteContainer instance;
 	private HashMap<Integer, Quote> quotes;
-	
-	
 
 	public static QuoteContainer getInstance() {
 		if (instance == null) {
@@ -30,11 +28,5 @@ public class QuoteContainer {
 		return nextQuoteNr;
 
 	}
-	
-	
-
-	
-	
-	
 
 }

@@ -7,7 +7,7 @@ import model.OrderLineItem;
 import tui.tuilib.*;
 
 public class OrderUI {
-	//TODO change to non-MOC controller
+	// TODO change to non-MOC controller
 	private QuoteIf qif = new QuoteController();
 	private PrintUI pui = new PrintUI();
 
@@ -16,7 +16,7 @@ public class OrderUI {
 		while (running) {
 			TextChoice<String> tc = new TextChoice<>("Order", new StringRenderer());
 			tc.addOption("Generate quote");
-			//more options
+			// more options
 			switch (tc.prompt(true)) {
 			case "Generate quote":
 				generateQuote();
@@ -27,10 +27,9 @@ public class OrderUI {
 			default:
 			}
 		}
-		
-		
+
 	}
-	
+
 	private void generateQuote() {
 		try {
 			qif.createQuote();
@@ -42,7 +41,7 @@ public class OrderUI {
 			boolean confirmed = false;
 			boolean addedItem = false;
 			while (!confirmed) {
-				TextChoice<String> tc = new TextChoice<>("Add item" , new StringRenderer());
+				TextChoice<String> tc = new TextChoice<>("Add item", new StringRenderer());
 				tc.addOption("Add item");
 				if (addedItem) {
 					tc.addOption("Confirm quote");
@@ -52,30 +51,26 @@ public class OrderUI {
 					addedItem = addItem();
 					break;
 				case "Confirm quote":
-					tc = new TextChoice<>("Delivery or Pickup?" , new StringRenderer());
+					tc = new TextChoice<>("Delivery or Pickup?", new StringRenderer());
 					tc.addOption("Delivery");
 					tc.addOption("Pickup");
 					switch (tc.prompt(false)) {
 					case "Pickup":
-						qif.getQuote().setDiscount(qif.getQuote().getDiscount() + 0.05); //add pickup discount
+						qif.getQuote().setDiscount(qif.getQuote().getDiscount() + 0.05); // add pickup discount
 						break;
-						default:
+					default:
 					}
 					pui.printQuote(qif.confirm());
 					confirmed = true;
 					break;
 				}
 			}
-			
-			
-			
-			
-			}
-			catch (RuntimeException r) {
-				
-			}
+
+		} catch (RuntimeException r) {
+
+		}
 	}
-	
+
 	private boolean addCustomer() {
 		boolean res = false;
 		TextInput input = new TextInput();
@@ -85,13 +80,12 @@ public class OrderUI {
 		if (c != null) {
 			res = true;
 			pui.printCustomer(c);
-		}
-		else {
+		} else {
 			System.out.println("No customer with a matching phone number could be found");
 		}
 		return res;
 	}
-	
+
 	private boolean addItem() {
 		boolean res = false;
 		TextInput input = new TextInput();
@@ -104,12 +98,10 @@ public class OrderUI {
 			res = true;
 			pui.printOrderLineItem(oli);
 			pui.printBorder();
-		}
-		else {
+		} else {
 			System.out.println("No item with a matching id could be found");
 		}
 		return res;
 	}
-	
 
 }

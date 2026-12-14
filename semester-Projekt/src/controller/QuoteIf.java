@@ -15,5 +15,5 @@ public interface QuoteIf {
 	OrderLineItem addItem(int id, int quantity);
 
 	public Quote getQuote();
-	
+
 }
