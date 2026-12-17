@@ -75,7 +75,7 @@ public class ItemUI {
 						confirmed = true;
 						System.out.println("Complex item sucessfully created");
 						break;
-					}
+					} 
 				}
 			} else {
 				String manufacturer = ti.inputString("Manufacturer");
